@@ -65,4 +65,5 @@ export interface ThemeConfig {
   customOverlayDataUrl: string | null;
   customOverlayMode: CustomOverlayMode;
   customOverlayBlendDark: boolean;
+  overlayOpacity: number;
 }

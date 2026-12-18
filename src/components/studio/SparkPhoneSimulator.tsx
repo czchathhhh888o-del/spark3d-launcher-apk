@@ -39,6 +39,7 @@ interface SparkPhoneSimulatorProps {
   gyroActive: boolean;
   installedApps: PhoneAppItem[];
   fullScreen?: boolean;
+  frameless?: boolean;
 }
 
 const APP_ICONS: Record<string, React.ComponentType<{ className?: string; style?: React.CSSProperties }>> = {
@@ -105,6 +106,7 @@ export function SparkPhoneSimulator({
   gyroActive,
   installedApps,
   fullScreen = false,
+  frameless = false,
 }: SparkPhoneSimulatorProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [tilt, setTilt] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
@@ -182,8 +184,16 @@ export function SparkPhoneSimulator({
   const isExploded = config.screenMode === 'exploded';
   const depthFactor = config.popOutDepth / 100;
 
-  const chassisRotateY = isExploded ? -24 + tilt.x * 8 : tilt.x * (6 + depthFactor * 7);
-  const chassisRotateX = isExploded ? 14 - tilt.y * 6 : -tilt.y * (5 + depthFactor * 6);
+  const chassisRotateY = frameless
+    ? 0
+    : isExploded
+      ? -24 + tilt.x * 8
+      : tilt.x * (6 + depthFactor * 7);
+  const chassisRotateX = frameless
+    ? 0
+    : isExploded
+      ? 14 - tilt.y * 6
+      : -tilt.y * (5 + depthFactor * 6);
 
   const zBack = isExploded ? -48 : -16;
   const zClock = isExploded ? 8 : 2;
@@ -200,6 +210,7 @@ export function SparkPhoneSimulator({
   const gridApps = installedApps.length >= 8 ? installedApps.slice(0, 8) : HOME_GRID_APPS;
   const dockApps = installedApps.length >= 12 ? installedApps.slice(8, 12) : DOCK_APPS;
   const allDrawerApps = installedApps.length > 0 ? installedApps : [...HOME_GRID_APPS, ...DOCK_APPS];
+  const hideFakeStatusBar = frameless && isNativeAndroidApp();
 
   return (
     <div
@@ -207,49 +218,67 @@ export function SparkPhoneSimulator({
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       className={`perspective-phone relative flex items-center justify-center select-none ${
-        fullScreen ? 'w-full h-full' : 'w-full py-3 sm:py-5'
+        frameless ? 'w-full h-full' : fullScreen ? 'w-full h-full' : 'w-full py-3 sm:py-5'
       }`}
     >
       {/* Ambient Glow Behind Chassis */}
-      <div
-        aria-hidden="true"
-        className="absolute w-72 h-72 rounded-full blur-[95px] opacity-30 pointer-events-none transition-colors duration-300"
-        style={{ backgroundColor: config.accentColor }}
-      />
+      {!frameless && (
+        <div
+          aria-hidden="true"
+          className="absolute w-72 h-72 rounded-full blur-[95px] opacity-30 pointer-events-none transition-colors duration-300"
+          style={{ backgroundColor: config.accentColor }}
+        />
+      )}
 
-      {/* Tecno Spark 30 Pro Chassis */}
+      {/* Tecno Spark 30 Pro Chassis (or edge-to-edge frameless real screen) */}
       <div
-        className="preserve-3d relative transition-transform duration-200 ease-out"
-        style={{
-          width: fullScreen ? 'min(94vw, 380px)' : 'min(86vw, 336px)',
-          aspectRatio: '9 / 19.6',
-          transform: `rotateX(${chassisRotateX}deg) rotateY(${chassisRotateY}deg)`,
-        }}
+        className={`preserve-3d relative transition-transform duration-200 ease-out ${
+          frameless ? 'w-full h-full' : ''
+        }`}
+        style={
+          frameless
+            ? undefined
+            : {
+                width: fullScreen ? 'min(94vw, 380px)' : 'min(86vw, 336px)',
+                aspectRatio: '9 / 19.6',
+                transform: `rotateX(${chassisRotateX}deg) rotateY(${chassisRotateY}deg)`,
+              }
+        }
       >
-        <div
-          aria-hidden="true"
-          className="absolute -right-[3px] top-[24%] w-[3px] h-14 rounded-r-sm bg-zinc-600/80"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute -right-[3px] top-[37%] w-[3px] h-9 rounded-r-sm bg-zinc-500/90"
-        />
+        {!frameless && (
+          <>
+            <div
+              aria-hidden="true"
+              className="absolute -right-[3px] top-[24%] w-[3px] h-14 rounded-r-sm bg-zinc-600/80"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute -right-[3px] top-[37%] w-[3px] h-9 rounded-r-sm bg-zinc-500/90"
+            />
+          </>
+        )}
 
-        {/* Titanium Bezel */}
+        {/* Titanium Bezel (skipped in frameless real-phone mode) */}
         <div
-          className={`preserve-3d relative w-full h-full rounded-[42px] p-[9px] bg-gradient-to-b from-[#2A2F3A] via-[#151820] to-[#0D0F14] shadow-[0_32px_90px_-15px_rgba(0,0,0,0.85)] border border-white/15 ${
-            isExploded ? 'ring-1 ring-white/15' : ''
-          }`}
+          className={
+            frameless
+              ? 'preserve-3d relative w-full h-full'
+              : `preserve-3d relative w-full h-full rounded-[42px] p-[9px] bg-gradient-to-b from-[#2A2F3A] via-[#151820] to-[#0D0F14] shadow-[0_32px_90px_-15px_rgba(0,0,0,0.85)] border border-white/15 ${
+                  isExploded ? 'ring-1 ring-white/15' : ''
+                }`
+          }
         >
           {/* AMOLED Screen */}
           <div
-            className={`preserve-3d relative w-full h-full rounded-[34px] bg-black ${
-              isExploded ? 'overflow-visible' : 'overflow-hidden'
-            }`}
+            className={`preserve-3d relative w-full h-full bg-black ${
+              frameless ? '' : 'rounded-[34px]'
+            } ${isExploded ? 'overflow-visible' : 'overflow-hidden'}`}
           >
             {/* LAYER 0: AMOLED Backdrop */}
             <div
-              className="absolute inset-0 rounded-[34px] overflow-hidden transition-transform duration-200 ease-out"
+              className={`absolute inset-0 overflow-hidden transition-transform duration-200 ease-out ${
+                frameless ? '' : 'rounded-[34px]'
+              }`}
               style={{
                 transform: `translateZ(${zBack}px) translate(${-tilt.x * 10 * depthFactor}px, ${
                   -tilt.y * 10 * depthFactor
@@ -286,23 +315,25 @@ export function SparkPhoneSimulator({
               )}
             </div>
 
-            {/* Punch-Hole + Status Bar */}
-            <div className="absolute top-0 inset-x-0 z-40 px-5 pt-2.5 flex items-center justify-between text-[11px] font-medium text-white/90 pointer-events-none">
-              <span className="font-mono-num tracking-tight">
-                {hours}:{mins}
-              </span>
-              <div
-                aria-label="Front Camera"
-                className="w-3.5 h-3.5 rounded-full bg-[#050608] ring-1 ring-white/15 shadow-inner flex items-center justify-center"
-              >
-                <div className="w-1.5 h-1.5 rounded-full bg-[#1E293B]" />
+            {/* Punch-Hole + Status Bar (omitted on native Android frameless screen) */}
+            {!hideFakeStatusBar && (
+              <div className="absolute top-0 inset-x-0 z-40 px-5 pt-2.5 flex items-center justify-between text-[11px] font-medium text-white/90 pointer-events-none">
+                <span className="font-mono-num tracking-tight">
+                  {hours}:{mins}
+                </span>
+                <div
+                  aria-label="Front Camera"
+                  className="w-3.5 h-3.5 rounded-full bg-[#050608] ring-1 ring-white/15 shadow-inner flex items-center justify-center"
+                >
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#1E293B]" />
+                </div>
+                <div className="flex items-center gap-1.5 font-mono-num text-[10px]">
+                  <Wifi className="w-3 h-3" />
+                  <span>5G</span>
+                  <BatteryCharging className="w-3.5 h-3.5" style={{ color: config.accentColor }} />
+                </div>
               </div>
-              <div className="flex items-center gap-1.5 font-mono-num text-[10px]">
-                <Wifi className="w-3 h-3" />
-                <span>5G</span>
-                <BatteryCharging className="w-3.5 h-3.5" style={{ color: config.accentColor }} />
-              </div>
-            </div>
+            )}
 
             {/* LAYER 1: Editorial Depth Clock */}
             <div

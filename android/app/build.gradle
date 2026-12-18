@@ -5,10 +5,10 @@ def envVersionName = System.getenv("ANDROID_VERSION_NAME")
 def envKeystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
 
 android {
-    namespace "com.lafzkitab.book"
+    namespace "com.spark3d.launcher"
     compileSdk rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.lafzkitab.book"
+        applicationId "com.spark3d.launcher"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode envVersionCode ? envVersionCode.toInteger() : 1

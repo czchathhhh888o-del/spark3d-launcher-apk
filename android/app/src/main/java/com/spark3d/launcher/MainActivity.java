@@ -1,6 +1,7 @@
-package com.lafzkitab.book;
+package com.spark3d.launcher;
 
 import android.app.WallpaperManager;
+import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
@@ -10,6 +11,7 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
@@ -41,6 +43,126 @@ public class MainActivity extends BridgeActivity {
         @JavascriptInterface
         public boolean isNativeAndroid() {
             return true;
+        }
+
+        @JavascriptInterface
+        public boolean saveThemeAssets(
+                String wallpaperDataUrl,
+                String characterDataUrl,
+                String accentHex,
+                float scale,
+                float offsetX,
+                float offsetY,
+                float depth,
+                float overlayOpacity,
+                String particleEffect,
+                boolean includeCharacterInWallpaper
+        ) {
+            boolean saved = SparkThemeStore.saveThemeAssets(
+                    getApplicationContext(),
+                    wallpaperDataUrl,
+                    characterDataUrl,
+                    accentHex,
+                    scale,
+                    offsetX,
+                    offsetY,
+                    depth,
+                    overlayOpacity,
+                    particleEffect,
+                    includeCharacterInWallpaper
+            );
+            if (saved && SparkOverlayService.isRunning) {
+                Intent refreshIntent = new Intent(MainActivity.this, SparkOverlayService.class);
+                refreshIntent.setAction(SparkOverlayService.ACTION_REFRESH);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    startForegroundService(refreshIntent);
+                } else {
+                    startService(refreshIntent);
+                }
+            }
+            return saved;
+        }
+
+        @JavascriptInterface
+        public boolean applyLiveWallpaper() {
+            try {
+                Intent intent = new Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER);
+                intent.putExtra(
+                        WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
+                        new ComponentName(MainActivity.this, SparkLiveWallpaperService.class)
+                );
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(intent);
+                return true;
+            } catch (Exception e) {
+                try {
+                    Intent chooser = new Intent(WallpaperManager.ACTION_LIVE_WALLPAPER_CHOOSER);
+                    chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(chooser);
+                    return true;
+                } catch (Exception ignored) {
+                    return false;
+                }
+            }
+        }
+
+        @JavascriptInterface
+        public boolean hasOverlayPermission() {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return true;
+            return Settings.canDrawOverlays(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public boolean requestOverlayPermission() {
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    Intent intent = new Intent(
+                            Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                            Uri.parse("package:" + getPackageName())
+                    );
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(intent);
+                    return true;
+                }
+                return true;
+            } catch (Exception e) {
+                return openSystemSettings();
+            }
+        }
+
+        @JavascriptInterface
+        public boolean startOverAppsOverlay() {
+            if (!hasOverlayPermission()) {
+                return false;
+            }
+            try {
+                Intent intent = new Intent(MainActivity.this, SparkOverlayService.class);
+                intent.setAction(SparkOverlayService.ACTION_START);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    startForegroundService(intent);
+                } else {
+                    startService(intent);
+                }
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        @JavascriptInterface
+        public boolean stopOverAppsOverlay() {
+            try {
+                Intent intent = new Intent(MainActivity.this, SparkOverlayService.class);
+                stopService(intent);
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        @JavascriptInterface
+        public boolean isOverAppsOverlayRunning() {
+            return SparkOverlayService.isRunning;
         }
 
         @JavascriptInterface

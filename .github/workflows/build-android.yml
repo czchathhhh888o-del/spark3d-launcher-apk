@@ -103,28 +103,28 @@ jobs:
             echo "$SECRET_KEYSTORE_B64" | base64 --decode > android/release-keystore.jks
             echo "ANDROID_KEYSTORE_PATH=$(pwd)/android/release-keystore.jks" >> $GITHUB_ENV
             echo "ANDROID_KEYSTORE_PASSWORD=$SECRET_STORE_PASS" >> $GITHUB_ENV
-            echo "ANDROID_KEY_ALIAS=${SECRET_KEY_ALIAS:-power48}" >> $GITHUB_ENV
+            echo "ANDROID_KEY_ALIAS=${SECRET_KEY_ALIAS:-spark3d}" >> $GITHUB_ENV
             echo "ANDROID_KEY_PASSWORD=${SECRET_KEY_PASS:-$SECRET_STORE_PASS}" >> $GITHUB_ENV
             echo "generated=false" >> $GITHUB_OUTPUT
           else
-            AUTO_PASS="Power48Laws2026!"
+            AUTO_PASS="Spark3DLauncher2026!"
             keytool -genkeypair -v \
               -keystore android/release-keystore.jks \
               -storetype PKCS12 \
               -keyalg RSA \
               -keysize 2048 \
               -validity 10000 \
-              -alias power48 \
+              -alias spark3d \
               -storepass "$AUTO_PASS" \
               -keypass "$AUTO_PASS" \
-              -dname "CN=48 Laws of Power, OU=Books, O=48 Laws of Power, L=Karachi, S=Sindh, C=PK"
-            cp android/release-keystore.jks signing-backup/power48-release.jks
-            keytool -list -v -keystore android/release-keystore.jks -alias power48 -storepass "$AUTO_PASS" > signing-backup/keystore-info.txt
+              -dname "CN=Spark3D Launcher, OU=Mobile Themes, O=Spark3D Studio, L=Karachi, S=Sindh, C=PK"
+            cp android/release-keystore.jks signing-backup/spark3d-release.jks
+            keytool -list -v -keystore android/release-keystore.jks -alias spark3d -storepass "$AUTO_PASS" > signing-backup/keystore-info.txt
             echo "Keystore Password: $AUTO_PASS" >> signing-backup/keystore-info.txt
-            echo "Key Alias: power48" >> signing-backup/keystore-info.txt
+            echo "Key Alias: spark3d" >> signing-backup/keystore-info.txt
             echo "ANDROID_KEYSTORE_PATH=$(pwd)/android/release-keystore.jks" >> $GITHUB_ENV
             echo "ANDROID_KEYSTORE_PASSWORD=$AUTO_PASS" >> $GITHUB_ENV
-            echo "ANDROID_KEY_ALIAS=power48" >> $GITHUB_ENV
+            echo "ANDROID_KEY_ALIAS=spark3d" >> $GITHUB_ENV
             echo "ANDROID_KEY_PASSWORD=$AUTO_PASS" >> $GITHUB_ENV
             echo "generated=true" >> $GITHUB_OUTPUT
           fi

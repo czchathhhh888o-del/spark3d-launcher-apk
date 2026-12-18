@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Spark3D Launcher</string>
     <string name="title_activity_main">Spark3D Launcher</string>
-    <string name="package_name">com.lafzkitab.book</string>
-    <string name="custom_url_scheme">com.lafzkitab.book</string>
+    <string name="package_name">com.spark3d.launcher</string>
+    <string name="custom_url_scheme">com.spark3d.launcher</string>
+    <string name="live_wallpaper_desc">Spark3D Gyroscope Live 3D AMOLED Wallpaper</string>
 </resources>

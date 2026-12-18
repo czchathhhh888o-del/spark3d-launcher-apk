@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   Download,
+  Eye,
   ImagePlus,
   Layers,
   Palette,
@@ -23,14 +24,19 @@ import type {
 interface ThemeCustomizerPanelProps {
   config: ThemeConfig;
   isNativeAndroid: boolean;
+  overAppsActive: boolean;
+  applyingAction: string | null;
   onUpdateConfig: (patch: Partial<ThemeConfig>) => void;
   onSelectPreset: (id: ThemePresetId) => void;
   onResetCurrent: () => void;
+  onApplyLiveWallpaper: () => void;
+  onToggleOverAppsOverlay: () => void;
   onApplyOrDownloadWallpaper: () => void;
   onExportCutout: () => void;
   onOpenApkBuilder: () => void;
   onSyncPhoneApps: () => void;
   onOpenLauncherSettings: () => void;
+  onOpenFullScreenLauncher: () => void;
   exportMessage: string | null;
 }
 
@@ -39,14 +45,19 @@ type StudioTab = 'themes' | 'popout' | 'interface' | 'photos';
 export function ThemeCustomizerPanel({
   config,
   isNativeAndroid,
+  overAppsActive,
+  applyingAction,
   onUpdateConfig,
   onSelectPreset,
   onResetCurrent,
+  onApplyLiveWallpaper,
+  onToggleOverAppsOverlay,
   onApplyOrDownloadWallpaper,
   onExportCutout,
   onOpenApkBuilder,
   onSyncPhoneApps,
   onOpenLauncherSettings,
+  onOpenFullScreenLauncher,
   exportMessage,
 }: ThemeCustomizerPanelProps) {
   const [activeTab, setActiveTab] = useState<StudioTab>('themes');
@@ -474,6 +485,26 @@ export function ThemeCustomizerPanel({
             </div>
           </div>
 
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-xs">
+              <label htmlFor="overlay-opacity" className="font-medium text-white">
+                Over-Apps Visibility
+              </label>
+              <span className="font-mono-num text-[#94A0B2]">
+                {Math.round(config.overlayOpacity * 100)}%
+              </span>
+            </div>
+            <input
+              id="overlay-opacity"
+              type="range"
+              min={45}
+              max={100}
+              value={Math.round(config.overlayOpacity * 100)}
+              onChange={(e) => onUpdateConfig({ overlayOpacity: Number(e.target.value) / 100 })}
+              className="studio-range w-full"
+            />
+          </div>
+
           <div className="flex items-center justify-between gap-3 pt-1">
             <div className="flex-1 space-y-1">
               <div className="flex items-center justify-between text-xs">
@@ -636,53 +667,109 @@ export function ThemeCustomizerPanel({
 
       {/* Real Phone Actions & APK Export Bar */}
       <div className="pt-4 border-t border-white/[0.08] space-y-2.5">
-        {isNativeAndroid && (
-          <div className="grid grid-cols-2 gap-2">
+        {isNativeAndroid ? (
+          <>
             <button
               type="button"
-              onClick={onSyncPhoneApps}
-              className="min-h-[40px] px-3 rounded-xl bg-[#1A2230] hover:bg-[#232D3F] border border-sky-500/30 text-sky-200 text-xs font-semibold cursor-pointer"
+              disabled={Boolean(applyingAction)}
+              onClick={onApplyLiveWallpaper}
+              className="w-full min-h-[46px] px-4 rounded-xl bg-white text-[#090B0E] hover:bg-slate-200 disabled:opacity-60 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
             >
-              Sync Phone Apps
+              <Sparkles className="w-4 h-4 shrink-0" />
+              <span>
+                {applyingAction === 'live'
+                  ? 'Preparing 3D Wallpaper...'
+                  : 'Apply Live 3D Wallpaper (Home & Lock)'}
+              </span>
             </button>
+
             <button
               type="button"
-              onClick={onOpenLauncherSettings}
-              className="min-h-[40px] px-3 rounded-xl bg-[#1A2230] hover:bg-[#232D3F] border border-amber-500/30 text-amber-200 text-xs font-semibold cursor-pointer"
+              disabled={Boolean(applyingAction)}
+              onClick={onToggleOverAppsOverlay}
+              className={`w-full min-h-[44px] px-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors border ${
+                overAppsActive
+                  ? 'bg-emerald-950/70 border-emerald-400/50 text-emerald-100 hover:bg-emerald-900/70'
+                  : 'bg-[#192130] border-sky-400/35 text-sky-100 hover:bg-[#222C3F]'
+              }`}
             >
-              Set Default Launcher
+              <Eye className="w-4 h-4 shrink-0" />
+              <span>
+                {applyingAction === 'overlay'
+                  ? 'Loading 3D Character...'
+                  : overAppsActive
+                    ? 'Floating 3D Over Real Apps: ACTIVE (Tap to Stop)'
+                    : 'Float 3D Character Over Real Apps'}
+              </span>
             </button>
-          </div>
-        )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={onApplyOrDownloadWallpaper}
-            className="min-h-[44px] px-4 rounded-xl bg-white text-[#090B0E] hover:bg-slate-200 text-xs font-semibold flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
-          >
-            <Download className="w-4 h-4 shrink-0" />
-            <span>{isNativeAndroid ? 'Apply Real Wallpaper' : 'Download Wallpaper PNG'}</span>
-          </button>
-          <button
-            type="button"
-            onClick={onExportCutout}
-            className="min-h-[44px] px-4 rounded-xl bg-[#1A1F28] hover:bg-[#232A36] border border-white/15 text-white text-xs font-semibold flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
-          >
-            <Sliders className="w-4 h-4 shrink-0" />
-            <span>Download 3D Cutout PNG</span>
-          </button>
-        </div>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                disabled={Boolean(applyingAction)}
+                onClick={onApplyOrDownloadWallpaper}
+                className="min-h-[40px] px-3 rounded-xl bg-[#1A1F28] hover:bg-[#232A36] border border-white/15 text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5 shrink-0" />
+                <span>Static Wallpaper</span>
+              </button>
+              <button
+                type="button"
+                onClick={onOpenFullScreenLauncher}
+                className="min-h-[40px] px-3 rounded-xl bg-[#1A1F28] hover:bg-[#232A36] border border-white/15 text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Smartphone className="w-3.5 h-3.5 shrink-0" />
+                <span>3D Home Screen</span>
+              </button>
+            </div>
 
-        {!isNativeAndroid && (
-          <button
-            type="button"
-            onClick={onOpenApkBuilder}
-            className="w-full min-h-[44px] px-4 rounded-xl border border-white/20 bg-[#151A24] hover:bg-[#1C2330] text-white text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors"
-          >
-            <Smartphone className="w-4 h-4 shrink-0" />
-            <span>Build &amp; Download Android APK via GitHub Token</span>
-          </button>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={onSyncPhoneApps}
+                className="min-h-[38px] px-3 rounded-xl bg-[#111620] hover:bg-[#19202E] border border-white/10 text-[#CBD5E1] text-xs font-medium cursor-pointer"
+              >
+                Sync Installed Apps
+              </button>
+              <button
+                type="button"
+                onClick={onOpenLauncherSettings}
+                className="min-h-[38px] px-3 rounded-xl bg-[#111620] hover:bg-[#19202E] border border-white/10 text-amber-200 text-xs font-medium cursor-pointer"
+              >
+                Set Default Launcher
+              </button>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={onApplyOrDownloadWallpaper}
+                className="min-h-[44px] px-4 rounded-xl bg-white text-[#090B0E] hover:bg-slate-200 text-xs font-semibold flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
+              >
+                <Download className="w-4 h-4 shrink-0" />
+                <span>Download Wallpaper PNG</span>
+              </button>
+              <button
+                type="button"
+                onClick={onExportCutout}
+                className="min-h-[44px] px-4 rounded-xl bg-[#1A1F28] hover:bg-[#232A36] border border-white/15 text-white text-xs font-semibold flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
+              >
+                <Sliders className="w-4 h-4 shrink-0" />
+                <span>Download 3D Cutout PNG</span>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={onOpenApkBuilder}
+              className="w-full min-h-[44px] px-4 rounded-xl border border-white/20 bg-[#151A24] hover:bg-[#1C2330] text-white text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors"
+            >
+              <Smartphone className="w-4 h-4 shrink-0" />
+              <span>Build &amp; Download Android APK via GitHub Token</span>
+            </button>
+          </>
         )}
 
         <div className="flex items-center justify-between gap-3 text-xs text-[#94A0B2]">

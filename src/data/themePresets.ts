@@ -176,6 +176,7 @@ export const DEFAULT_THEME_CONFIG: ThemeConfig = {
   customOverlayDataUrl: null,
   customOverlayMode: 'depth-card',
   customOverlayBlendDark: true,
+  overlayOpacity: 0.92,
 };
 
 export interface PhoneAppItem {
