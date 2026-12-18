@@ -1,0 +1,399 @@
+{
+  "entities": {
+    "DropshipStore": {
+      "title": "DropshipStore",
+      "description": "Publicly accessible storefront configuration owned by a verified merchant (zero PII).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storeName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["PKR"]
+        },
+        "deliveryFeePkr": {
+          "type": "number"
+        },
+        "freeShippingThresholdPkr": {
+          "type": "number"
+        },
+        "defaultSupplierPlatform": {
+          "type": "string",
+          "enum": ["Markaz", "HHC Dropshipping", "Local Wholesale", "AliExpress / CJ"]
+        },
+        "defaultCourier": {
+          "type": "string",
+          "enum": ["TCS", "Leopards", "PostEx", "Trax", "M&P"]
+        },
+        "supportCity": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "seededStarter": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "storeName",
+        "tagline",
+        "currency",
+        "deliveryFeePkr",
+        "freeShippingThresholdPkr",
+        "defaultSupplierPlatform",
+        "defaultCourier",
+        "supportCity",
+        "seededStarter",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DropshipProduct": {
+      "title": "DropshipProduct",
+      "description": "Catalog product linking a supplier item and cost to a storefront PKR selling price.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storeId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Smart Tech", "Home & Kitchen", "Beauty & Care", "Fitness & Travel", "Accessories"]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "romanUrduPitch": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "supplierPlatform": {
+          "type": "string",
+          "enum": ["Markaz", "HHC Dropshipping", "Local Wholesale", "AliExpress / CJ"]
+        },
+        "supplierUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "supplierCostPkr": {
+          "type": "number"
+        },
+        "deliveryCostPkr": {
+          "type": "number"
+        },
+        "sellingPricePkr": {
+          "type": "number"
+        },
+        "compareAtPricePkr": {
+          "type": "number"
+        },
+        "stockQty": {
+          "type": "number"
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "storeId",
+        "ownerUid",
+        "title",
+        "category",
+        "description",
+        "romanUrduPitch",
+        "imageUrl",
+        "supplierPlatform",
+        "supplierUrl",
+        "supplierCostPkr",
+        "deliveryCostPkr",
+        "sellingPricePkr",
+        "compareAtPricePkr",
+        "stockQty",
+        "isPublished",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomerOrder": {
+      "title": "CustomerOrder",
+      "description": "Cash-on-Delivery storefront order containing customer PII isolated strictly to the store owner.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderCode": {
+          "type": "string",
+          "maxLength": 24,
+          "pattern": "^DF-[A-Z0-9]{4,12}$"
+        },
+        "storeId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "unitPricePkr": {
+          "type": "number"
+        },
+        "supplierCostPkr": {
+          "type": "number"
+        },
+        "deliveryFeePkr": {
+          "type": "number"
+        },
+        "totalPkr": {
+          "type": "number"
+        },
+        "netProfitPkr": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["COD"]
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 24
+        },
+        "customerCity": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "customerAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "forwarded_to_supplier", "shipped", "delivered", "cancelled"]
+        },
+        "supplierPlatform": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "courierName": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "trackingNumber": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "orderCode",
+        "storeId",
+        "ownerUid",
+        "productId",
+        "productTitle",
+        "quantity",
+        "unitPricePkr",
+        "supplierCostPkr",
+        "deliveryFeePkr",
+        "totalPkr",
+        "netProfitPkr",
+        "paymentMethod",
+        "customerName",
+        "customerPhone",
+        "customerCity",
+        "customerAddress",
+        "status",
+        "supplierPlatform",
+        "courierName",
+        "trackingNumber",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MarketingCampaign": {
+      "title": "MarketingCampaign",
+      "description": "AI-generated sales and ad creative kit linked to a store product.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "storeId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["TikTok Reels", "Facebook & Instagram Ads", "WhatsApp Broadcast"]
+        },
+        "hookLine": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "scriptBody": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "ctaLine": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "targetingCities": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "dailyBudgetPkr": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "storeId",
+        "ownerUid",
+        "productId",
+        "productTitle",
+        "channel",
+        "hookLine",
+        "scriptBody",
+        "ctaLine",
+        "targetingCities",
+        "dailyBudgetPkr",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/stores/{storeId}": {
+      "schema": { "$ref": "#/entities/DropshipStore" },
+      "description": "Public storefront configuration with merchant ownership."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/DropshipProduct" },
+      "description": "Dropshipping products belonging to a store."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/CustomerOrder" },
+      "description": "Customer COD orders containing PII restricted exclusively to the store owner."
+    },
+    "/campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/MarketingCampaign" },
+      "description": "Owner-private AI marketing scripts and ad kits."
+    }
+  }
+}

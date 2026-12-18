@@ -1,0 +1,55 @@
+<svg width="512" height="512" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bol-app-bg" x1="8" y1="6" x2="112" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0369A1" />
+      <stop offset="50%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#0F766E" />
+    </linearGradient>
+    <linearGradient id="bol-page-glow" x1="60" y1="44" x2="60" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08" />
+    </linearGradient>
+  </defs>
+  <!-- Bespoke squircle tile -->
+  <rect x="4" y="4" width="112" height="112" rx="30" fill="url(#bol-app-bg)" />
+  <!-- Fine geometric inner border -->
+  <rect x="10" y="10" width="100" height="100" rx="25" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.5" />
+  <!-- Archway silhouette -->
+  <path
+    d="M23 91V50C23 35.5 39.5 24 60 19C80.5 24 97 35.5 97 50V91"
+    stroke="#FFFFFF"
+    stroke-opacity="0.34"
+    stroke-width="2.4"
+    stroke-linecap="round"
+  />
+  <!-- Calligraphy nib star at apex -->
+  <path d="M60 22L65.2 27.2L60 32.4L54.8 27.2L60 22Z" fill="#FDE68A" />
+  <!-- Dual rising acoustic voice waves -->
+  <path
+    d="M44 39.5C48.5 34.8 54 32.5 60 32.5C66 32.5 71.5 34.8 76 39.5"
+    stroke="#FFFFFF"
+    stroke-width="4"
+    stroke-linecap="round"
+  />
+  <path
+    d="M51.5 47C54 44.3 56.9 43 60 43C63.1 43 66 44.3 68.5 47"
+    stroke="#BAE6FD"
+    stroke-width="3.8"
+    stroke-linecap="round"
+  />
+  <!-- Open stitched learning book -->
+  <path
+    d="M28 53.5C28 50 31.1 47.4 34.6 48C43.5 49.5 52.7 52.8 60 58.2C67.3 52.8 76.5 49.5 85.4 48C88.9 47.4 92 50 92 53.5V86.5C92 89.4 89.4 91.6 86.5 91C77.2 89.4 68 91.4 60 96C52 91.4 42.8 89.4 33.5 91C30.6 91.6 28 89.4 28 86.5V53.5Z"
+    fill="url(#bol-page-glow)"
+    stroke="#FFFFFF"
+    stroke-width="4.5"
+    stroke-linejoin="round"
+  />
+  <!-- Center book spine -->
+  <path d="M60 58.2V95" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+  <!-- Subtle page text bars -->
+  <path d="M37 64L51 67" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="3" stroke-linecap="round" />
+  <path d="M37 74L51 76.5" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round" />
+  <path d="M83 64L69 67" stroke="#FDE68A" stroke-opacity="0.9" stroke-width="3" stroke-linecap="round" />
+  <path d="M83 74L69 76.5" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round" />
+</svg>

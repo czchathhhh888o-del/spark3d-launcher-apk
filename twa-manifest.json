@@ -1,0 +1,55 @@
+{
+  "packageId": "com.lafzkitab.book",
+  "host": "ais-pre-b72ybk6np22imhvmupgq6b-769945232374.asia-northeast1.run.app",
+  "name": "SpeakUp — Spoken English Book",
+  "launcherName": "SpeakUp",
+  "display": "standalone",
+  "themeColor": "#FFFCF5",
+  "themeColorDark": "#0B0F17",
+  "navigationColor": "#FFFCF5",
+  "navigationColorDark": "#0B0F17",
+  "navigationDividerColor": "#CBD5E1",
+  "navigationDividerColorDark": "#1E293B",
+  "backgroundColor": "#E5E9F0",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://ais-pre-b72ybk6np22imhvmupgq6b-769945232374.asia-northeast1.run.app/pwa-512x512.png",
+  "maskableIconUrl": "https://ais-pre-b72ybk6np22imhvmupgq6b-769945232374.asia-northeast1.run.app/pwa-maskable-512x512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "lafzkitab"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Chapter 1: Shuruat",
+      "shortName": "Ch 1",
+      "url": "https://ais-pre-b72ybk6np22imhvmupgq6b-769945232374.asia-northeast1.run.app/",
+      "chosenIconUrl": "https://ais-pre-b72ybk6np22imhvmupgq6b-769945232374.asia-northeast1.run.app/pwa-192x192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://ais-pre-b72ybk6np22imhvmupgq6b-769945232374.asia-northeast1.run.app/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {
+    "appsFlyer": {
+      "enabled": false
+    },
+    "locationDelegation": {
+      "enabled": false
+    },
+    "playBilling": {
+      "enabled": false
+    }
+  },
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "orientation": "any",
+  "fingerprints": [],
+  "appVersion": "1.0.0"
+}

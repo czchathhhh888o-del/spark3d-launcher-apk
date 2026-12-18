@@ -1,0 +1,593 @@
+import type { BookPageData } from '../types/book';
+
+export const BOOK_COMMUNICATION_PAGES: BookPageData[] = [
+  {
+    pageNumber: 27,
+    partName: 'Part 6 · Stranger & Real-Life Communication',
+    partRoman: 'Hissa 6 · Ajnabi Se Pehli Mulaqat (Long Chapter)',
+    chapterNumber: 11,
+    chapterTitle: 'Meeting a Stranger: Bus Stop, Park Ya Safar Mein Baat Shuru Karna',
+    chapterRomanTitle: 'Ek Ajnabi Se Shuru Se Aakhir Tak 10-Turn Mukammal Guftagu',
+    kind: 'conversation',
+    illustration: '/src/assets/images/travel_reading_scene_1797150457336.jpg',
+    conversationTitle: 'Full 10-Turn Conversation With a Stranger (Ajnabi Se Baat Karna)',
+    conversationScene:
+      'Farz karein aap kisi safar mein ya park/waiting room mein kisi bilkul naye insaan se milte hain. Shuru kaise karein, baat kaise badhayein, aur alvida kaise kahein — poora chapter padhein.',
+    conversationLines: [
+      {
+        speaker: 'You',
+        role: 'A',
+        english: 'Excuse me, is anyone sitting here, or is this seat free?',
+        romanUrdu: 'Maaf kijiye, kya yahan koi baitha hai, ya yeh seat khali hai?',
+        howBuilt: 'Ajnabi se baat shuru karne se pehle hamesha "Excuse me" bolein aur tameez se ijazat lein.',
+        wordMeanings: [
+          { word: 'Excuse me', meaning: 'Maaf kijiye / Suniye' },
+          { word: 'anyone', meaning: 'Koi' },
+          { word: 'seat free', meaning: 'Seat khali' },
+        ],
+      },
+      {
+        speaker: 'Stranger',
+        role: 'B',
+        english: 'No, it is completely free! Please go ahead and sit down.',
+        romanUrdu: 'Nahi, yeh bilkul khali hai! Meharbani karke aaiye aur baith jaiye.',
+        howBuilt: '"Go ahead" ka matlab hai "Shuru karein / Baith jayein / Kar lijiye".',
+        wordMeanings: [
+          { word: 'completely', meaning: 'Poori tarah / Bilkul' },
+          { word: 'go ahead', meaning: 'Kar lijiye / Aage badhein' },
+        ],
+      },
+      {
+        speaker: 'You',
+        role: 'A',
+        english: 'Thank you so much. The weather is really pleasant today, is it not?',
+        romanUrdu: 'Bahut shukriya. Aaj mausam waqai bahut khushgawar hai, hai na?',
+        howBuilt: 'Ajnabi ke saath "Small Talk" (halki baat) shuru karne ke liye mausam ya jagah par baat karna sabse asaan tareeqa hai.',
+        wordMeanings: [
+          { word: 'weather', meaning: 'Mausam' },
+          { word: 'pleasant', meaning: 'Khushgawar / Suhana' },
+          { word: 'is it not', meaning: 'Hai na?' },
+        ],
+      },
+      {
+        speaker: 'Stranger',
+        role: 'B',
+        english: 'Yes, it really is! Much cooler than yesterday. Are you traveling far today?',
+        romanUrdu: 'Haan, waqai! Kal se kaafi thanda hai. Kya aap aaj door safar kar rahe hain?',
+        howBuilt: 'Conversation zinda rakhne ke liye jawab ke baad ek halka sawal poochha gaya.',
+        wordMeanings: [
+          { word: 'cooler', meaning: 'Zyada thanda' },
+          { word: 'traveling far', meaning: 'Door safar kar rahe' },
+        ],
+      },
+      {
+        speaker: 'You',
+        role: 'A',
+        english: 'Actually, I am heading to Islamabad for a work meeting. By the way, I am Hamza.',
+        romanUrdu: 'Asal mein, main ek kaam ki meeting ke liye Islamabad ja raha hoon. Waise, main Hamza hoon.',
+        howBuilt: 'Jab baat thodi chal pade to "By the way, I am [Name]" keh kar apna naam batayein!',
+        wordMeanings: [
+          { word: 'heading to', meaning: 'Ki taraf ja raha hoon' },
+          { word: 'By the way', meaning: 'Waise' },
+        ],
+      },
+      {
+        speaker: 'Stranger',
+        role: 'B',
+        english: 'Nice to meet you, Hamza! My name is Kamran. What kind of work do you do?',
+        romanUrdu: 'Aap se mil kar khushi hui, Hamza! Mera naam Kamran hai. Aap kis tarah ka kaam karte hain?',
+        howBuilt: '"What kind of work..." = Kis qism ka kaam. Bahut polite sawal hai.',
+        wordMeanings: [
+          { word: 'Nice to meet you', meaning: 'Mil kar khushi hui' },
+          { word: 'What kind of', meaning: 'Kis qism ka' },
+        ],
+      },
+      {
+        speaker: 'You',
+        role: 'A',
+        english: 'I work in software design. How about you? Do you live in Islamabad?',
+        romanUrdu: 'Main software design mein kaam karta hoon. Aur aap batayein? Kya aap Islamabad mein rehte hain?',
+        howBuilt: 'Apna jawab dene ke baad hamesha "How about you?" poochhein taake doosre ko bolne ka mauqa mile.',
+        wordMeanings: [
+          { word: 'design', meaning: 'Design', silentNote: 'G silent (di-zaa-in)' },
+          { word: 'How about you', meaning: 'Aur aap sunayein' },
+        ],
+      },
+      {
+        speaker: 'Stranger',
+        role: 'B',
+        english: 'Yes, I have been living there for five years. I teach science at a college.',
+        romanUrdu: 'Haan, main wahan paanch saal se reh raha hoon. Main ek college mein science padhata hoon.',
+        howBuilt: 'Paanch saal se reh rahe hain, isliye "have been living + for five years" use hua. "Science" mein C silent hai!',
+        wordMeanings: [
+          { word: 'have been living', meaning: 'Reh raha hoon (pichhle waqt se)' },
+          { word: 'science', meaning: 'Science', silentNote: 'C silent (saa-ins)' },
+        ],
+      },
+      {
+        speaker: 'You',
+        role: 'A',
+        english: 'That sounds wonderful! Teaching is such an honest and respected job.',
+        romanUrdu: 'Yeh to bahut shandar hai! Padhana ek behad imaandar aur izzat-daar pesha hai.',
+        howBuilt: 'Samne wale ke kaam ki tareef karne se rishta aur bharosa foran mazboot hota hai. "Honest" mein H silent hai!',
+        wordMeanings: [
+          { word: 'wonderful', meaning: 'Shandar' },
+          { word: 'honest', meaning: 'Imaandar / Nek', silentNote: 'H silent (aa-nest)' },
+          { word: 'respected', meaning: 'Izzat-daar' },
+        ],
+      },
+      {
+        speaker: 'Stranger',
+        role: 'B',
+        english: 'Thank you! Oh, here comes my stop. It was great talking to you, Hamza. Safe travels!',
+        romanUrdu: 'Shukriya! Oh, mera stop aa gaya. Aap se baat karke bahut achha laga, Hamza. Safar bakhair!',
+        howBuilt: 'Alvida kehte waqt "It was great talking to you" aur "Safe travels!" sabse pyare jumle hain.',
+        wordMeanings: [
+          { word: 'talking', meaning: 'Baat karke', silentNote: 'L silent (taa-king)' },
+          { word: 'Safe travels', meaning: 'Safar bakhair' },
+        ],
+      },
+    ],
+  },
+  {
+    pageNumber: 28,
+    partName: 'Part 6 · Stranger & Real-Life Communication',
+    partRoman: 'Hissa 6 · Naye Dost Banana (Long Chapter)',
+    chapterNumber: 12,
+    chapterTitle: 'Turning a Stranger Into a Friend (Cafe, Gym Ya Event Mein)',
+    chapterRomanTitle: 'Baat Ko Aage Kaise Badhayein Aur Number Kaise Exchange Karein',
+    kind: 'conversation',
+    illustration: '/src/assets/images/conversation_cafe_scene_1797150457781.jpg',
+    conversationTitle: 'Full 10-Turn Conversation: Making a New Friend at a Cafe or Event',
+    conversationScene:
+      'Kisi event, class, gym ya cafe mein kisi naye shakhs se dosti kaise shuru karein aur bina jhijhak baat jaari rakhein.',
+    conversationLines: [
+      {
+        speaker: 'You',
+        role: 'A',
+        english: 'Hey there! Is this your first time coming to this coffee shop?',
+        romanUrdu: 'Salam! Kya aap is coffee shop par pehli baar aaye hain?',
+        howBuilt: '"Is this your first time..." naye logon se baat shuru karne ka sabse aam aur dostana sawal hai.',
+        wordMeanings: [
+          { word: 'first time', meaning: 'Pehli baar' },
+          { word: 'coffee shop', meaning: 'Coffee ki dukaan / Cafe' },
+        ],
+      },
+      {
+        speaker: 'New Person',
+        role: 'B',
+        english: 'Actually yes, my friend recommended their masala chai. Have you been here before?',
+        romanUrdu: 'Asal mein haan, mere dost ne unki masala chai ki tareef ki thi. Kya aap pehle yahan aa chuke hain?',
+        howBuilt: '"Recommended" = Kisi cheez ka achha mashwara dena. "Friend" mein I silent hai.',
+        wordMeanings: [
+          { word: 'recommended', meaning: 'Mashwara diya / Tareef ki' },
+          { word: 'before', meaning: 'Pehle' },
+        ],
+      },
+      {
+        speaker: 'You',
+        role: 'A',
+        english: 'Often! I come here every Wednesday to read books and relax.',
+        romanUrdu: 'Aksar! Main har Budh ko yahan kitabein padhne aur sukoon ke liye aata hoon.',
+        howBuilt: 'Notice silent letters: "Often" mein T silent, aur "Wednesday" mein pehla D silent hai!',
+        wordMeanings: [
+          { word: 'Often', meaning: 'Aksar', silentNote: 'T silent (o-fan)' },
+          { word: 'Wednesday', meaning: 'Budh', silentNote: 'D silent (venz-day)' },
+        ],
+      },
+      {
+        speaker: 'New Person',
+        role: 'B',
+        english: 'Oh, nice! What kind of books do you enjoy reading?',
+        romanUrdu: 'Oh, badhiya! Aapko kis tarah ki kitabein padhna pasand hai?',
+        howBuilt: '"Enjoy + Verb-ing" = Kisi kaam mein maza aana (enjoy reading).',
+        wordMeanings: [
+          { word: 'enjoy', meaning: 'Maza aana / Pasand karna' },
+          { word: 'reading', meaning: 'Padhna' },
+        ],
+      },
+      {
+        speaker: 'You',
+        role: 'A',
+        english: 'Mostly stories and self-improvement books. I am also practicing my spoken English.',
+        romanUrdu: 'Zyada-tar kahaniyan aur khud ko behtar banane wali kitabein. Main apni spoken English ki mashq bhi kar raha hoon.',
+        howBuilt: '"Mostly" = Zyada-tar. Apni dilchaspi khul kar batane se baat lambi chalti hai.',
+        wordMeanings: [
+          { word: 'Mostly', meaning: 'Zyada-tar' },
+          { word: 'practicing', meaning: 'Mashq kar raha' },
+        ],
+      },
+      {
+        speaker: 'New Person',
+        role: 'B',
+        english: 'Really? Your English sounds very clear and confident already!',
+        romanUrdu: 'Sach mein? Aapki English to pehle hi bahut saaf aur confident lag rahi hai!',
+        howBuilt: '"Sounds clear" = Sunne mein saaf lagti hai.',
+        wordMeanings: [
+          { word: 'clear', meaning: 'Saaf' },
+          { word: 'already', meaning: 'Pehle se hi' },
+        ],
+      },
+      {
+        speaker: 'You',
+        role: 'A',
+        english: 'Thank you, that means a lot! I still make mistakes, though I try every day.',
+        romanUrdu: 'Shukriya, yeh mere liye bahut mayne rakhta hai! Mujh se abhi bhi galtiyan hoti hain, halanki main roz koshish karta hoon.',
+        howBuilt: '"That means a lot!" tareef sun kar shukriya kehne ka sabse dilkash tareeqa hai. "Though" mein GH silent hai!',
+        wordMeanings: [
+          { word: 'means a lot', meaning: 'Bahut mayne rakhta hai' },
+          { word: 'mistakes', meaning: 'Galtiyan' },
+          { word: 'though', meaning: 'Halanki', silentNote: 'GH silent (do)' },
+        ],
+      },
+      {
+        speaker: 'New Person',
+        role: 'B',
+        english: 'Making mistakes is how everyone learns. If you want, we can practice together sometime.',
+        romanUrdu: 'Galtiyon se hi har koi seekhta hai. Agar aap chahein, to hum kisi din mil kar mashq kar sakte hain.',
+        howBuilt: '"Sometime" = Kisi waqt / Kisi din.',
+        wordMeanings: [
+          { word: 'learns', meaning: 'Seekhta hai' },
+          { word: 'together', meaning: 'Ek saath' },
+          { word: 'sometime', meaning: 'Kisi din' },
+        ],
+      },
+      {
+        speaker: 'You',
+        role: 'A',
+        english: 'I would love that! Let me write down your number or Instagram so we can stay in touch.',
+        romanUrdu: 'Mujhe bahut khushi hogi! Mujhe aapka number ya Instagram likh lene dein taake hum raabte mein rahein.',
+        howBuilt: 'Dosti pakki karne ke liye number mangne ka sabse shaista tareeqa! "Write" mein W silent hai.',
+        wordMeanings: [
+          { word: 'write down', meaning: 'Likh lena', silentNote: 'W silent (raa-it)' },
+          { word: 'stay in touch', meaning: 'Raabte mein rehna' },
+        ],
+      },
+      {
+        speaker: 'New Person',
+        role: 'B',
+        english: 'Sure, here you go! Text me anytime. Catch you soon!',
+        romanUrdu: 'Zaroor, yeh lijiye! Kisi bhi waqt message kar dena. Jaldi milte hain!',
+        howBuilt: '"Catch you soon!" dostoon mein "Jaldi milte hain!" kehne ka cool tareeqa hai.',
+        wordMeanings: [
+          { word: 'anytime', meaning: 'Kisi bhi waqt' },
+          { word: 'Catch you soon', meaning: 'Jaldi milte hain', silentNote: 'T silent in catch' },
+        ],
+      },
+    ],
+  },
+  {
+    pageNumber: 29,
+    partName: 'Part 6 · Stranger & Real-Life Communication',
+    partRoman: 'Hissa 6 · Zindagi Ke Zaroori Kaam (Long Chapter)',
+    chapterNumber: 13,
+    chapterTitle: 'Real-Life Communication: Bank, Barber/Salon & House Repair',
+    chapterRomanTitle: 'Rozmarra Ke Mushkil Kaamon Mein Confident English Bolna',
+    kind: 'conversation',
+    conversationTitle: 'Full 10-Turn Real-Life Errands (Bank, Plumber & Salon)',
+    conversationScene:
+      'Jab aapko bank mein account ka masla hal karwana ho, plumber ko ghar ki marammat batani ho, ya baal katwane hon.',
+    conversationLines: [
+      {
+        speaker: 'Bank Officer',
+        role: 'A',
+        english: 'Good morning! How can I assist you at the counter today?',
+        romanUrdu: 'Subah bakhair! Aaj counter par main aapki kya madad kar sakta hoon?',
+        howBuilt: '"Assist" ka matlab "madad karna" hota hai (formal jagahon par use hota hai).',
+        wordMeanings: [
+          { word: 'assist', meaning: 'Madad karna' },
+          { word: 'counter', meaning: 'Counter / Desk' },
+        ],
+      },
+      {
+        speaker: 'You',
+        role: 'B',
+        english: 'Hello, I want to open a new bank account, and I also have a question about my ATM card.',
+        romanUrdu: 'Salam, main ek naya bank account khulwana chahta hoon, aur mujhe apne ATM card ke baare mein bhi ek sawal hai.',
+        howBuilt: 'Do baatein ek saath bolne ke liye "and I also have..." use karein.',
+        wordMeanings: [
+          { word: 'account', meaning: 'Account / Khata' },
+          { word: 'question', meaning: 'Sawal' },
+        ],
+      },
+      {
+        speaker: 'Bank Officer',
+        role: 'A',
+        english: 'Certainly. Do you have your ID card and proof of address with you?',
+        romanUrdu: 'Bilkul. Kya aapke paas apna shanakhti card aur ghar ke pate ka saboot maujood hai?',
+        howBuilt: '"Proof of address" = Pate ka saboot (jaise bijli ka bill).',
+        wordMeanings: [
+          { word: 'proof', meaning: 'Saboot' },
+          { word: 'address', meaning: 'Pata / Address' },
+        ],
+      },
+      {
+        speaker: 'You',
+        role: 'B',
+        english: 'Yes, I brought both. How long will it take to activate my new card?',
+        romanUrdu: 'Ji haan, main dono laya hoon. Mera naya card chalu hone mein kitna waqt lagega?',
+        howBuilt: '"How long will it take..." = Kitna waqt lagega? Bahut kaam ka sawal hai! "Brought" mein GH silent hai.',
+        wordMeanings: [
+          { word: 'brought', meaning: 'Laya', silentNote: 'GH silent (brawt)' },
+          { word: 'both', meaning: 'Dono' },
+          { word: 'activate', meaning: 'Chalu / Active karna' },
+        ],
+      },
+      {
+        speaker: 'Bank Officer',
+        role: 'A',
+        english: 'About three working days. Please sign at the bottom of this form.',
+        romanUrdu: 'Takreeban teen working days. Meharbani karke is form ke neeche dastakhat kar dein.',
+        howBuilt: '"At the bottom" = Bilkul neeche. "Sign" mein G silent hai.',
+        wordMeanings: [
+          { word: 'working days', meaning: 'Kaam ke din' },
+          { word: 'sign', meaning: 'Dastakhat karna', silentNote: 'G silent (saa-in)' },
+        ],
+      },
+      {
+        speaker: 'You (At Salon)',
+        role: 'B',
+        english: 'Hi! Could you trim my hair a little from the sides, and keep the top slightly longer?',
+        romanUrdu: 'Salam! Kya aap side se mere baal thode chhote kar sakte hain, aur upar se thode lambe rakhein?',
+        howBuilt: 'Barber ya salon par "trim" (halka katna) aur "keep the top longer" bolte hain.',
+        wordMeanings: [
+          { word: 'trim', meaning: 'Halka sa katna / Tarashna' },
+          { word: 'slightly', meaning: 'Thoda sa', silentNote: 'GH silent (slaa-it-li)' },
+        ],
+      },
+      {
+        speaker: 'Barber',
+        role: 'A',
+        english: 'Sure, no problem. Would you like me to shape your beard as well?',
+        romanUrdu: 'Bilkul, koi masla nahi. Kya main aapki daadhi bhi set kar doon?',
+        howBuilt: '"As well" = Bhi / Saath mein.',
+        wordMeanings: [
+          { word: 'beard', meaning: 'Daadhi' },
+          { word: 'as well', meaning: 'Bhi' },
+        ],
+      },
+      {
+        speaker: 'You (To Plumber)',
+        role: 'B',
+        english: 'Yes, please! Also at home: excuse me, the kitchen sink is leaking. Could you check it today?',
+        romanUrdu: 'Haan, zaroor! Aur ghar mein: suniye, kitchen ka sink tapak raha hai. Kya aap aaj check kar sakte hain?',
+        howBuilt: '"Leaking" = Paani tapakna. "Plumber" mein B silent hota hai ("pla-mar")!',
+        wordMeanings: [
+          { word: 'kitchen', meaning: 'Bawarchi-khana', silentNote: 'T silent (ki-chan)' },
+          { word: 'leaking', meaning: 'Tapak raha / Beh raha' },
+        ],
+      },
+      {
+        speaker: 'Plumber',
+        role: 'A',
+        english: 'Let me take a look. Oh, a pipe is loose. It will take an hour to fix properly.',
+        romanUrdu: 'Mujhe dekhne dein. Oh, ek pipe dheela hai. Theek se durust karne mein ek ghanta lagega.',
+        howBuilt: '"Take a look" = Nazar daalna / Check karna. "Hour" mein H silent hai.',
+        wordMeanings: [
+          { word: 'loose', meaning: 'Dheela' },
+          { word: 'fix', meaning: 'Theek / Marammat karna' },
+          { word: 'hour', meaning: 'Ghanta', silentNote: 'H silent (aa-war)' },
+        ],
+      },
+      {
+        speaker: 'You',
+        role: 'B',
+        english: 'That is totally fine. How much will the total repair cost?',
+        romanUrdu: 'Bilkul theek hai. Poori marammat ka kul kharch kitna aayega?',
+        howBuilt: 'Kaam shuru hone se pehle qeemat poochhne ka best tareeqa: "How much will the repair cost?"',
+        wordMeanings: [
+          { word: 'repair', meaning: 'Marammat' },
+          { word: 'cost', meaning: 'Kharch / Qeemat' },
+        ],
+      },
+    ],
+  },
+  {
+    pageNumber: 30,
+    partName: 'Part 6 · Stranger & Real-Life Communication',
+    partRoman: 'Hissa 6 · Mushkil Baatein Pyar Se Kehna (Long Chapter)',
+    chapterNumber: 13,
+    chapterTitle: 'Respectful Communication: Disagreeing, Saying No & Solving Issues',
+    chapterRomanTitle: 'Bina Ladai Kiye Ikhtilaf Karna, Maafi Mangna Aur Apni Baat Manwana',
+    kind: 'conversation',
+    conversationTitle: 'Full 8-Turn Mature Communication (Ikhtilaf Aur Sulah Ki Guftagu)',
+    conversationScene:
+      'Jab kisi dost ya colleague se aapki baat match na ho rahi ho, ya aapko pyaar se kisi ka dil rakhte hue inkaar karna ho.',
+    conversationLines: [
+      {
+        speaker: 'Colleague',
+        role: 'A',
+        english: 'I think we should finish the whole report tonight without taking a break.',
+        romanUrdu: 'Mujhe lagta hai humein aaj raat bina waqfa liye poori report khatam kar leni chahiye.',
+        howBuilt: 'Apna khayal rakhne ke liye "I think we should..." use hua.',
+        wordMeanings: [
+          { word: 'whole', meaning: 'Poori', silentNote: 'W silent (hol)' },
+          { word: 'without', meaning: 'Ke baghair' },
+        ],
+      },
+      {
+        speaker: 'You',
+        role: 'B',
+        english: 'I understand your point, though I think working tired might cause wrong numbers.',
+        romanUrdu: 'Main aapki baat samajhta hoon, halanki mujhe lagta hai thakan mein kaam karne se galti ho sakti hai.',
+        howBuilt: 'Kisi ki baat kaatne se pehle "I understand your point, though..." kehna samajhdari hai!',
+        wordMeanings: [
+          { word: 'point', meaning: 'Baat / Nukta' },
+          { word: 'wrong', meaning: 'Galat', silentNote: 'W silent (rong)' },
+        ],
+      },
+      {
+        speaker: 'Colleague',
+        role: 'A',
+        english: 'Maybe you are right. What would you suggest instead?',
+        romanUrdu: 'Shayad aap sahi keh rahe hain. Iske bajaye aap kya mashwara denge?',
+        howBuilt: '"Instead" = Iske bajaye / Iske badle.',
+        wordMeanings: [
+          { word: 'Maybe', meaning: 'Shayad' },
+          { word: 'instead', meaning: 'Iske bajaye' },
+        ],
+      },
+      {
+        speaker: 'You',
+        role: 'B',
+        english: 'Let us take a fifteen-minute tea break, and then finish the last half calmly.',
+        romanUrdu: 'Chalo pandrah minute ka chai ka waqfa lete hain, aur phir aakhri hissa sukoon se khatam karte hain.',
+        howBuilt: '"Calmly" aur "half" dono mein L silent hai!',
+        wordMeanings: [
+          { word: 'half', meaning: 'Aadha hissa', silentNote: 'L silent (haaf)' },
+          { word: 'calmly', meaning: 'Sukoon se', silentNote: 'L silent (kaam-li)' },
+        ],
+      },
+      {
+        speaker: 'Colleague',
+        role: 'A',
+        english: 'Fair enough! That actually sounds much smarter.',
+        romanUrdu: 'Baat to sahi hai! Yeh asal mein zyada samajhdari lag rahi hai.',
+        howBuilt: '"Fair enough!" = Theek hai, baat munasib hai.',
+        wordMeanings: [
+          { word: 'Fair enough', meaning: 'Baat munasib hai' },
+          { word: 'smarter', meaning: 'Zyada behtar / Samajhdari wala' },
+        ],
+      },
+      {
+        speaker: 'Friend',
+        role: 'A',
+        english: 'Hey, could you lend me ten thousand until Friday?',
+        romanUrdu: 'Yaar, kya tum mujhe Jumme tak das hazaar udhar de sakte ho?',
+        howBuilt: '"Lend" = Udhar dena; "Borrow" = Udhar lena.',
+        wordMeanings: [
+          { word: 'lend', meaning: 'Udhar dena' },
+          { word: 'until', meaning: 'Tak' },
+        ],
+      },
+      {
+        speaker: 'You',
+        role: 'B',
+        english: 'I really wish I could help, honestly, my own budget is tight this month.',
+        romanUrdu: 'Mera dil waqai madad karne ko chahta hai, imaandari se kahun to is mahine mera apna budget tang hai.',
+        howBuilt: 'Pyar se inkaar karne ka best tareeqa: "I really wish I could, honestly..." (L silent in could, H silent in honestly!).',
+        wordMeanings: [
+          { word: 'wish I could', meaning: 'Kaash main kar sakta', silentNote: 'L silent (kud)' },
+          { word: 'tight', meaning: 'Tang / Kam', silentNote: 'GH silent (taa-it)' },
+        ],
+      },
+      {
+        speaker: 'Friend',
+        role: 'A',
+        english: 'I completely understand, bro! No hard feelings at all.',
+        romanUrdu: 'Main poori tarah samajhta hoon bhai! Bilkul bura nahi mana.',
+        howBuilt: '"No hard feelings" = Dil mein koi shikwa ya narazgi nahi.',
+        wordMeanings: [
+          { word: 'No hard feelings', meaning: 'Koi narazgi nahi' },
+        ],
+      },
+    ],
+  },
+  {
+    pageNumber: 31,
+    partName: 'Part 6 · Live Conversation Practice',
+    partRoman: 'Hissa 6 · Khud Baat Karne Ki Mashq',
+    chapterNumber: 13,
+    chapterTitle: 'Interactive 2-Person Conversation Simulator',
+    chapterRomanTitle: 'Samne Wala English Mein Bolega — Aap Sahi Jawab Chunein!',
+    kind: 'roleplay-practice',
+    introRoman:
+      'Sirf padhna kaafi nahi — yahan khud baat karne ki practice karein! Koi ek situation chunein (Ajnabi, Cafe Friend, ya Office). Samne wale ki baat sunein aur apna jawab select karein.',
+    roleplayScenarios: [
+      {
+        id: 'rp-stranger',
+        title: '1. Ajnabi Se Baat (Stranger)',
+        partnerName: 'Stranger (Tariq)',
+        situationRoman: 'Aap train ya waiting room mein baithe hain aur ek ajnabi aap se baat shuru karta hai.',
+        steps: [
+          {
+            partnerLine: 'Excuse me, is this seat free? Mind if I sit here?',
+            partnerRoman: 'Maaf kijiye, kya yeh seat khali hai? Kya main yahan baith sakta hoon?',
+            options: [
+              {
+                tone: 'Polite',
+                english: 'Not at all! Please go ahead and have a seat.',
+                romanUrdu: 'Bilkul bhi nahi (koi aitraz nahi)! Meharbani karke baith jayein.',
+                tipRoman: '"Mind if I...?" ka jawab hamesha "Not at all!" (koi aitraz nahi) se dete hain.',
+              },
+              {
+                tone: 'Simple',
+                english: 'Yes, it is free. You can sit here.',
+                romanUrdu: 'Haan, yeh khali hai. Aap yahan baith sakte hain.',
+                tipRoman: 'Asaan aur saaf jawab — bilkul sahi hai.',
+              },
+            ],
+          },
+          {
+            partnerLine: 'Thank you! Are you heading to Lahore as well?',
+            partnerRoman: 'Shukriya! Kya aap bhi Lahore ja rahe hain?',
+            options: [
+              {
+                tone: 'Friendly',
+                english: 'Yes, I am going there to meet my family. How about you?',
+                romanUrdu: 'Haan, main wahan apne ghar walon se milne ja raha hoon. Aur aap?',
+                tipRoman: 'Jawab ke baad "How about you?" poochhne se conversation aage badhti hai!',
+              },
+              {
+                tone: 'Short',
+                english: 'Actually, I am getting off at the next station.',
+                romanUrdu: 'Asal mein, main agle station par utar raha hoon.',
+                tipRoman: '"Getting off" = Bus ya train se utarna.',
+              },
+            ],
+          },
+          {
+            partnerLine: 'I live in Lahore! By the way, I am Tariq. Nice to meet you.',
+            partnerRoman: 'Main Lahore mein rehta hoon! Waise, main Tariq hoon. Aap se mil kar khushi hui.',
+            options: [
+              {
+                tone: 'Warm',
+                english: 'Nice to meet you too, Tariq! I am Hamza. Safe travels!',
+                romanUrdu: 'Aap se mil kar bhi khushi hui, Tariq! Main Hamza hoon. Safar bakhair!',
+                tipRoman: 'Naam ke saath "Nice to meet you too" sabse achha jawab hai.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'rp-friend-cafe',
+        title: '2. Dost Se Cafe Mein Mulaqat',
+        partnerName: 'Friend (Bilal)',
+        situationRoman: 'Aapka dost cafe mein milta hai aur aapse haal-chaal aur plan poochta hai.',
+        steps: [
+          {
+            partnerLine: 'Hey! Long time no see! How have you been?',
+            partnerRoman: 'Arre! Bahut din baad mile! Kaise rahe ho?',
+            options: [
+              {
+                tone: 'Friends',
+                english: 'I have been great, bro! Just busy with work lately. HBU?',
+                romanUrdu: 'Main bahut achha raha hoon bhai! Bas aaj-kal kaam mein masroof tha. Tum sunao?',
+                tipRoman: '"How have you been?" ka jawab "I have been..." se diya jata hai.',
+              },
+              {
+                tone: 'Simple',
+                english: 'I am doing well, thanks! It is so nice to catch up.',
+                romanUrdu: 'Main theek hoon, shukriya! Mil kar bahut achha laga.',
+                tipRoman: '"Catch up" = Purane dost se mil kar baatein karna.',
+              },
+            ],
+          },
+          {
+            partnerLine: 'Same here! What are you going to order? Coffee or chai?',
+            partnerRoman: 'Mera bhi yehi haal hai! Tum kya order karne wale ho? Coffee ya chai?',
+            options: [
+              {
+                tone: 'Polite',
+                english: 'I would love a cup of hot masala chai and a sandwich.',
+                romanUrdu: 'Main ek cup garam masala chai aur ek sandwich lena chahunga.',
+                tipRoman: '"Would" mein L silent aur "sandwich" mein D aksar silent rehta hai!',
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+];

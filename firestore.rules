@@ -1,0 +1,302 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: default deny everything unless explicitly matched
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidOrderCode(code) {
+      return code is string && code.size() >= 7 && code.size() <= 24 && code.matches('^DF-[A-Z0-9]{4,12}$');
+    }
+
+    // Entity validation blueprints (never inspect existing() or diff() inside these)
+    function isValidStore(data) {
+      return data.keys().hasAll([
+        'id', 'ownerUid', 'storeName', 'tagline', 'currency',
+        'deliveryFeePkr', 'freeShippingThresholdPkr',
+        'defaultSupplierPlatform', 'defaultCourier', 'supportCity',
+        'seededStarter', 'createdAt', 'updatedAt'
+      ])
+        && data.keys().hasOnly([
+          'id', 'ownerUid', 'storeName', 'tagline', 'currency',
+          'deliveryFeePkr', 'freeShippingThresholdPkr',
+          'defaultSupplierPlatform', 'defaultCourier', 'supportCity',
+          'seededStarter', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.ownerUid)
+        && data.storeName is string && data.storeName.size() >= 2 && data.storeName.size() <= 60
+        && data.tagline is string && data.tagline.size() <= 140
+        && data.currency == 'PKR'
+        && data.deliveryFeePkr is number && data.deliveryFeePkr >= 0 && data.deliveryFeePkr <= 10000
+        && data.freeShippingThresholdPkr is number && data.freeShippingThresholdPkr >= 0 && data.freeShippingThresholdPkr <= 500000
+        && data.defaultSupplierPlatform in ['Markaz', 'HHC Dropshipping', 'Local Wholesale', 'AliExpress / CJ']
+        && data.defaultCourier in ['TCS', 'Leopards', 'PostEx', 'Trax', 'M&P']
+        && data.supportCity is string && data.supportCity.size() <= 60
+        && data.seededStarter is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProduct(data) {
+      return data.keys().hasAll([
+        'id', 'storeId', 'ownerUid', 'title', 'category', 'description',
+        'romanUrduPitch', 'imageUrl', 'supplierPlatform', 'supplierUrl',
+        'supplierCostPkr', 'deliveryCostPkr', 'sellingPricePkr',
+        'compareAtPricePkr', 'stockQty', 'isPublished', 'createdAt', 'updatedAt'
+      ])
+        && data.keys().hasOnly([
+          'id', 'storeId', 'ownerUid', 'title', 'category', 'description',
+          'romanUrduPitch', 'imageUrl', 'supplierPlatform', 'supplierUrl',
+          'supplierCostPkr', 'deliveryCostPkr', 'sellingPricePkr',
+          'compareAtPricePkr', 'stockQty', 'isPublished', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.storeId)
+        && isValidId(data.ownerUid)
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 100
+        && data.category in ['Smart Tech', 'Home & Kitchen', 'Beauty & Care', 'Fitness & Travel', 'Accessories']
+        && data.description is string && data.description.size() <= 1200
+        && data.romanUrduPitch is string && data.romanUrduPitch.size() <= 600
+        && data.imageUrl is string && data.imageUrl.size() <= 500
+        && data.supplierPlatform in ['Markaz', 'HHC Dropshipping', 'Local Wholesale', 'AliExpress / CJ']
+        && data.supplierUrl is string && data.supplierUrl.size() <= 500
+        && data.supplierCostPkr is number && data.supplierCostPkr >= 0 && data.supplierCostPkr <= 1000000
+        && data.deliveryCostPkr is number && data.deliveryCostPkr >= 0 && data.deliveryCostPkr <= 25000
+        && data.sellingPricePkr is number && data.sellingPricePkr >= 1 && data.sellingPricePkr <= 2000000
+        && data.compareAtPricePkr is number && data.compareAtPricePkr >= 0 && data.compareAtPricePkr <= 2500000
+        && data.stockQty is number && data.stockQty >= 0 && data.stockQty <= 100000
+        && data.isPublished is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+        'id', 'orderCode', 'storeId', 'ownerUid', 'productId', 'productTitle',
+        'quantity', 'unitPricePkr', 'supplierCostPkr', 'deliveryFeePkr',
+        'totalPkr', 'netProfitPkr', 'paymentMethod', 'customerName',
+        'customerPhone', 'customerCity', 'customerAddress', 'status',
+        'supplierPlatform', 'courierName', 'trackingNumber', 'createdAt', 'updatedAt'
+      ])
+        && data.keys().hasOnly([
+          'id', 'orderCode', 'storeId', 'ownerUid', 'productId', 'productTitle',
+          'quantity', 'unitPricePkr', 'supplierCostPkr', 'deliveryFeePkr',
+          'totalPkr', 'netProfitPkr', 'paymentMethod', 'customerName',
+          'customerPhone', 'customerCity', 'customerAddress', 'status',
+          'supplierPlatform', 'courierName', 'trackingNumber', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidOrderCode(data.orderCode)
+        && isValidId(data.storeId)
+        && isValidId(data.ownerUid)
+        && isValidId(data.productId)
+        && data.productTitle is string && data.productTitle.size() >= 2 && data.productTitle.size() <= 100
+        && data.quantity is number && data.quantity >= 1 && data.quantity <= 50
+        && data.unitPricePkr is number && data.unitPricePkr >= 1 && data.unitPricePkr <= 2000000
+        && data.supplierCostPkr is number && data.supplierCostPkr >= 0 && data.supplierCostPkr <= 2000000
+        && data.deliveryFeePkr is number && data.deliveryFeePkr >= 0 && data.deliveryFeePkr <= 25000
+        && data.totalPkr is number && data.totalPkr >= 1 && data.totalPkr <= 50000000
+        && data.netProfitPkr is number && data.netProfitPkr >= -1000000 && data.netProfitPkr <= 50000000
+        && data.paymentMethod == 'COD'
+        && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 80
+        && data.customerPhone is string && data.customerPhone.size() >= 7 && data.customerPhone.size() <= 24
+        && data.customerCity is string && data.customerCity.size() >= 2 && data.customerCity.size() <= 60
+        && data.customerAddress is string && data.customerAddress.size() >= 5 && data.customerAddress.size() <= 300
+        && data.status in ['pending', 'forwarded_to_supplier', 'shipped', 'delivered', 'cancelled']
+        && data.supplierPlatform is string && data.supplierPlatform.size() <= 60
+        && data.courierName is string && data.courierName.size() <= 40
+        && data.trackingNumber is string && data.trackingNumber.size() <= 64
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCampaign(data) {
+      return data.keys().hasAll([
+        'id', 'storeId', 'ownerUid', 'productId', 'productTitle',
+        'channel', 'hookLine', 'scriptBody', 'ctaLine', 'targetingCities',
+        'dailyBudgetPkr', 'createdAt', 'updatedAt'
+      ])
+        && data.keys().hasOnly([
+          'id', 'storeId', 'ownerUid', 'productId', 'productTitle',
+          'channel', 'hookLine', 'scriptBody', 'ctaLine', 'targetingCities',
+          'dailyBudgetPkr', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.storeId)
+        && isValidId(data.ownerUid)
+        && isValidId(data.productId)
+        && data.productTitle is string && data.productTitle.size() >= 2 && data.productTitle.size() <= 100
+        && data.channel in ['TikTok Reels', 'Facebook & Instagram Ads', 'WhatsApp Broadcast']
+        && data.hookLine is string && data.hookLine.size() <= 240
+        && data.scriptBody is string && data.scriptBody.size() <= 2000
+        && data.ctaLine is string && data.ctaLine.size() <= 240
+        && data.targetingCities is string && data.targetingCities.size() <= 300
+        && data.dailyBudgetPkr is number && data.dailyBudgetPkr >= 0 && data.dailyBudgetPkr <= 1000000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 1. Public Storefront Configuration (zero PII)
+    match /stores/{storeId} {
+      allow get: if isValidId(storeId);
+      allow list: if isVerifiedUser() && existing().ownerUid == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(storeId)
+        && isValidStore(incoming())
+        && incoming().id == storeId
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(storeId)
+        && isValidStore(incoming())
+        && existing().ownerUid == request.auth.uid
+        && incoming().id == existing().id
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'storeName', 'tagline', 'deliveryFeePkr', 'freeShippingThresholdPkr',
+          'defaultSupplierPlatform', 'defaultCourier', 'supportCity', 'seededStarter', 'updatedAt'
+        ]);
+      allow delete: if isVerifiedUser() && isValidId(storeId) && existing().ownerUid == request.auth.uid;
+    }
+
+    // 2. Dropshipping Product Catalog
+    match /products/{productId} {
+      allow get: if isValidId(productId)
+        && (
+          resource == null
+            ? true
+            : (existing().isPublished == true || (isVerifiedUser() && existing().ownerUid == request.auth.uid))
+        );
+      allow list: if existing().isPublished == true
+        || (isVerifiedUser() && existing().ownerUid == request.auth.uid);
+      allow create: if isVerifiedUser()
+        && isValidId(productId)
+        && isValidProduct(incoming())
+        && incoming().id == productId
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/stores/$(incoming().storeId))
+        && get(/databases/$(database)/documents/stores/$(incoming().storeId)).data.ownerUid == request.auth.uid;
+      allow update: if isVerifiedUser()
+        && isValidId(productId)
+        && isValidProduct(incoming())
+        && existing().ownerUid == request.auth.uid
+        && incoming().id == existing().id
+        && incoming().storeId == existing().storeId
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'category', 'description', 'romanUrduPitch', 'imageUrl',
+          'supplierPlatform', 'supplierUrl', 'supplierCostPkr', 'deliveryCostPkr',
+          'sellingPricePkr', 'compareAtPricePkr', 'stockQty', 'isPublished', 'updatedAt'
+        ]);
+      allow delete: if isVerifiedUser() && isValidId(productId) && existing().ownerUid == request.auth.uid;
+    }
+
+    // 3. Customer COD Orders (PII strictly isolated to store owner)
+    match /orders/{orderId} {
+      allow get: if isVerifiedUser()
+        && isValidId(orderId)
+        && (
+          resource == null
+            ? false
+            : existing().ownerUid == request.auth.uid
+        );
+      allow list: if isVerifiedUser() && existing().ownerUid == request.auth.uid;
+      allow create: if isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().id == orderId
+        && incoming().status == 'pending'
+        && incoming().paymentMethod == 'COD'
+        && incoming().trackingNumber == ''
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/stores/$(incoming().storeId))
+        && incoming().ownerUid == get(/databases/$(database)/documents/stores/$(incoming().storeId)).data.ownerUid
+        && exists(/databases/$(database)/documents/products/$(incoming().productId))
+        && get(/databases/$(database)/documents/products/$(incoming().productId)).data.storeId == incoming().storeId
+        && get(/databases/$(database)/documents/products/$(incoming().productId)).data.isPublished == true;
+      allow update: if isVerifiedUser()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && existing().ownerUid == request.auth.uid
+        && !(existing().status in ['delivered', 'cancelled'])
+        && incoming().id == existing().id
+        && incoming().orderCode == existing().orderCode
+        && incoming().storeId == existing().storeId
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().productId == existing().productId
+        && incoming().paymentMethod == existing().paymentMethod
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'courierName', 'trackingNumber', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // 4. Owner-Private AI Marketing & Sales Campaigns
+    match /campaigns/{campaignId} {
+      allow get: if isVerifiedUser()
+        && isValidId(campaignId)
+        && (
+          resource == null
+            ? false
+            : existing().ownerUid == request.auth.uid
+        );
+      allow list: if isVerifiedUser() && existing().ownerUid == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(campaignId)
+        && isValidCampaign(incoming())
+        && incoming().id == campaignId
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/stores/$(incoming().storeId))
+        && exists(/databases/$(database)/documents/products/$(incoming().productId));
+      allow update: if isVerifiedUser()
+        && isValidId(campaignId)
+        && isValidCampaign(incoming())
+        && existing().ownerUid == request.auth.uid
+        && incoming().id == existing().id
+        && incoming().storeId == existing().storeId
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().productId == existing().productId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'hookLine', 'scriptBody', 'ctaLine', 'targetingCities', 'dailyBudgetPkr', 'updatedAt'
+        ]);
+      allow delete: if isVerifiedUser() && isValidId(campaignId) && existing().ownerUid == request.auth.uid;
+    }
+  }
+}
